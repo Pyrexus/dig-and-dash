@@ -1,0 +1,62 @@
+[
+  {
+    "id": "iron_shovel",
+    "name": "Tempered Shovel",
+    "category": "tool",
+    "price": 300,
+    "description": "Doubles dig power and adds +2 bonus coins per dig strike.",
+    "icon": "shovel",
+    "repeatable": false,
+    "effect": { "digPower": 2, "coinPerDig": 3 }
+  },
+  {
+    "id": "rotary_drill",
+    "name": "Clockwork Drill",
+    "category": "tool",
+    "price": 500,
+    "description": "Tears through rock 3x faster with satisfying sparks and +5 coins per strike.",
+    "icon": "drill",
+    "repeatable": false,
+    "effect": { "hasDrill": true, "digPower": 4, "coinPerDig": 6 }
+  },
+  {
+    "id": "headlamp",
+    "name": "Prism Headlamp",
+    "category": "gear",
+    "price": 450,
+    "description": "Wide golden beam that reveals hidden gem veins and holds steady when cave shadows flicker.",
+    "icon": "lamp",
+    "repeatable": false,
+    "effect": { "hasHeadlamp": true, "lightRadiusBonus": 120 }
+  },
+  {
+    "id": "oxygen_canister",
+    "name": "Pressurized O₂ Tank",
+    "category": "consumable",
+    "price": 220,
+    "description": "Instantly restores +60% oxygen and boosts reserve efficiency.",
+    "icon": "oxygen",
+    "repeatable": true,
+    "effect": { "oxygenRestore": 60 }
+  },
+  {
+    "id": "med_salve",
+    "name": "Emberfall Tonic",
+    "category": "consumable",
+    "price": 260,
+    "description": "Warm herbal elixir that restores +45% health and +40% stamina.",
+    "icon": "heart",
+    "repeatable": true,
+    "effect": { "healthRestore": 45, "staminaRestore": 40 }
+  },
+  {
+    "id": "lucky_magnet",
+    "name": "Prospector's Lodestone",
+    "category": "gear",
+    "price": 680,
+    "description": "Pulls nearby gems and coins straight to Bram and increases chest luck by +25%.",
+    "icon": "magnet",
+    "repeatable": false,
+    "effect": { "hasMagnet": true, "chestLuckBonus": 0.25 }
+  }
+]
