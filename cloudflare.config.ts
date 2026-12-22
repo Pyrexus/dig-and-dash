@@ -12,6 +12,7 @@ export default defineConfig({
       notFoundHandling: 'single-page-application',
     },
     env: {
+      GROQ_API_KEY: bindings.secret(),
       GROQ_MODEL: bindings.text('qwen/qwen3.8-27b'),
       GROQ_BACKUP_MODEL: bindings.text('openai/gpt-oss-20b'),
       ASSETS: bindings.assets(),
