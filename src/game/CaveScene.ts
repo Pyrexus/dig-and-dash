@@ -16,6 +16,7 @@ import { useGameStore } from '../state/gameStore';
 import { LumiController } from './LumiController';
 import { ObstacleRenderer } from './ObstacleRenderer';
 import { ParallaxBackdrop } from './ParallaxBackdrop';
+import { evaluateMilestones, resetMilestones } from './rewards';
 import { generateProceduralTextures } from './textures';
 import { buildWorldBlueprint, type WorldBlueprint } from './worldBlueprint';
 
@@ -744,6 +745,8 @@ export class CaveScene extends Phaser.Scene {
       lightFlickering: flickering,
     });
 
+    evaluateMilestones();
+
     if (nextHealth <= 0) {
       this.triggerDeath('Ran out of breath in the deep dark');
     }
@@ -1314,6 +1317,7 @@ export class CaveScene extends Phaser.Scene {
   }
 
   private resetScene(): void {
+    resetMilestones();
     this.finaleTriggered = false;
     this.triggeredAmbient.clear();
     this.prefetchedObstacles.clear();
