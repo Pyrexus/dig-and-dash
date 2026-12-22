@@ -211,4 +211,11 @@ app.post('/api/companion', async (c) => {
   }
 });
 
+app.all('*', async (c) => {
+  if (c.env.ASSETS) {
+    return c.env.ASSETS.fetch(c.req.raw);
+  }
+  return c.text('Not Found', 404);
+});
+
 export default app;
