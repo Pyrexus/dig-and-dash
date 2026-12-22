@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "dig-and-dash",
+  "name": "dig-n-dash",
   "main": "worker/index.ts",
   "compatibility_date": "2026-04-01",
   "assets": {

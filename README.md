@@ -6,7 +6,7 @@
 
 ### *Descend 1,000 meters beneath Emberfall. Outwit eight ancient hazards. Decide what the Hollow Crown is truly worth.*
 
-[![Play Live on Cloudflare](https://img.shields.io/badge/▶_PLAY_LIVE-dig--and--dash.100coldice.workers.dev-f6c453?style=for-the-badge&logo=cloudflare&logoColor=120d05)](https://dig-and-dash.100coldice.workers.dev)
+[![Play Live on Cloudflare](https://img.shields.io/badge/▶_PLAY_LIVE-dig--n--dash.100coldice.workers.dev-f6c453?style=for-the-badge&logo=cloudflare&logoColor=120d05)](https://dig-n-dash.100coldice.workers.dev)
 [![Phaser 4](https://img.shields.io/badge/Phaser-4.3.0-5ef2ff?style=for-the-badge)](https://phaser.io/)
 [![Three.js + R3F](https://img.shields.io/badge/Three.js-3D_Parchment_Map-8affc1?style=for-the-badge)](https://threejs.org/)
 [![Groq AI](https://img.shields.io/badge/Groq_AI-Lumi_Companion-ff7a33?style=for-the-badge)](https://groq.com/)
@@ -18,7 +18,7 @@
 
 ## 🌐 Play Instantly in Your Browser
 
-> **Live Deployment:** **[https://dig-and-dash.100coldice.workers.dev](https://dig-and-dash.100coldice.workers.dev)**
+> **Live Deployment:** **[https://dig-n-dash.100coldice.workers.dev](https://dig-n-dash.100coldice.workers.dev)**
 >
 > Runs at **60 FPS** directly in desktop and mobile browsers—no downloads, no sign-up, instant audio after first tap, and a built-in **Judge Demo Layer Jump (`F1`–`F4`)** to explore all four subterranean biomes immediately.
 

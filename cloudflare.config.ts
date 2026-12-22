@@ -2,7 +2,7 @@ import { bindings, defineConfig } from 'cf/config';
 
 export default defineConfig({
   worker: {
-    name: 'dig-and-dash',
+    name: 'dig-n-dash',
     compatibilityDate: '2026-04-01',
     entrypoint: 'worker/index.ts',
     observability: {
