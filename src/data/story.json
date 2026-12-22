@@ -1,0 +1,179 @@
+{
+  "introBeats": [
+    {
+      "id": "emberfall",
+      "title": "Emberfall",
+      "caption": "In the soot-grey hollows of Emberfall, copper was scarce and hope scarcer—yet Bram dreamed of one impossible legend: the Hollow Crown, a hoard sleeping at the bottom of the world.",
+      "durationMs": 4200
+    },
+    {
+      "id": "parchment",
+      "title": "The Old Map",
+      "caption": "For his last silver pieces, Bram bought a coffee-brown parchment map from a trembling drifter—creased with salt, singed with ember, pointing straight into Mount Veyra's throat.",
+      "durationMs": 4500
+    },
+    {
+      "id": "descent",
+      "title": "Into the Mouth",
+      "caption": "With 1,000 borrowed coins, a dented shovel, and stubborn greed in his chest, Bram stepped across the threshold where daylight ends.",
+      "durationMs": 4000
+    }
+  ],
+  "lumiMeeting": {
+    "title": "A Cracked Little Light",
+    "lines": [
+      "Just past the cave mouth, a tiny translucent spirit shivers against the damp stone. Its warm core is spider-webbed with dark cracks.",
+      "\"P-please... my glow is slipping away,\" whispers Lumi. Hold [E] or click Repair to mend Lumi's lantern heart."
+    ],
+    "afterRepair": "\"You fixed me! I'm Lumi—let me guide you down, I know every whisper of these caves!\" Bram scoffs, clutching his map: \"I don't need a floating lantern telling me where gold sleeps.\" He marches ahead alone..."
+  },
+  "trustMoment": {
+    "afterSwamp": "Bram gasps on dry slate, mud dripping from his beard. Lumi floats nervously beside his shoulder. \"...Alright, little spark,\" Bram mutters, brushing Lumi's halo. \"You stay close. We split the dark together.\""
+  },
+  "minerNotes": [
+    {
+      "id": "note_1",
+      "depth": 110,
+      "author": "Old Hal",
+      "text": "Day 4: The moss here hides pockets of fool's quartz and real gold alike. Listen for the hollow chime before you swing."
+    },
+    {
+      "id": "note_2",
+      "depth": 290,
+      "author": "Maren of the Third Pit",
+      "text": "Never trust the widest tunnel at a fork. The mountain widens its mouth right before it snaps it shut."
+    },
+    {
+      "id": "note_3",
+      "depth": 560,
+      "author": "Tomas",
+      "text": "Down in the Ember Veins my lantern died twice. Swear I saw a tiny wisp peeking around a mine cart—maybe I wasn't alone."
+    },
+    {
+      "id": "note_4",
+      "depth": 830,
+      "author": "Anonymous",
+      "text": "The Crystal Core sings. Two doors wait at 1,000 meters. One leads home with what you earned. The other eats every greedy soul who opens it."
+    }
+  ],
+  "forkHints": [
+    {
+      "id": "fork_soil",
+      "worldX": 2300,
+      "depth": 130,
+      "layerId": "soil",
+      "lumiRecommended": "middle",
+      "lumiLine": "Wait! Feel that cool draft from the middle gallery? The upper drift sounds loose, and the lower one smells like dead water.",
+      "branches": [
+        {
+          "id": "upper",
+          "label": "Upper Root Drift",
+          "outcome": "collapse",
+          "title": "Timber Collapse!",
+          "text": "Rotten pit-props snap overhead! Bram scrambles back through falling dirt before finding the main shaft.",
+          "hpDelta": -14,
+          "staminaDelta": -15,
+          "coinsDelta": 120
+        },
+        {
+          "id": "middle",
+          "label": "Breezy Moss Gallery",
+          "outcome": "safe",
+          "title": "Lumi Was Right!",
+          "text": "The cool draft opens onto a sparkling seam of emerald quartz and a dry shortcut straight deeper.",
+          "hpDelta": 5,
+          "staminaDelta": 10,
+          "coinsDelta": 650
+        },
+        {
+          "id": "lower",
+          "label": "Soggy Seepage Loop",
+          "outcome": "loop",
+          "title": "Flooded Loop",
+          "text": "The narrow crawlspace curls in a circle and drops Bram back in knee-deep mud, shivering and short of breath.",
+          "hpDelta": -8,
+          "staminaDelta": -20,
+          "coinsDelta": 200
+        }
+      ]
+    },
+    {
+      "id": "fork_bedrock",
+      "worldX": 6600,
+      "depth": 390,
+      "layerId": "bedrock",
+      "lumiRecommended": "lower",
+      "lumiLine": "Shh—listen to the echo! The lower slate steps hum with clean air. The top arch has spider silk strung across it!",
+      "branches": [
+        {
+          "id": "upper",
+          "label": "Silent High Arch",
+          "outcome": "collapse",
+          "title": "Loose Keystone!",
+          "text": "Slate slabs shear off the ceiling. Bram dives clear with bruised knuckles and a handful of silver dust.",
+          "hpDelta": -16,
+          "staminaDelta": -18,
+          "coinsDelta": 250
+        },
+        {
+          "id": "lower",
+          "label": "Echoing Slate Steps",
+          "outcome": "safe",
+          "title": "Prospector's Cache!",
+          "text": "Following Lumi's echo leads past an abandoned mine cart loaded with stamped coins and dry rations.",
+          "hpDelta": 8,
+          "staminaDelta": 12,
+          "coinsDelta": 950
+        }
+      ]
+    },
+    {
+      "id": "fork_magma",
+      "worldX": 11350,
+      "depth": 670,
+      "layerId": "magma",
+      "lumiRecommended": "upper",
+      "lumiLine": "Take the upper basalt rail! The middle vent is trembling and the bottom fissure glows way too hot!",
+      "branches": [
+        {
+          "id": "upper",
+          "label": "Old Mine-Cart Viaduct",
+          "outcome": "safe",
+          "title": "Smooth Rail Descent!",
+          "text": "Bram pushes an intact iron cart down the rail, coasting over glowing cracks straight into a ruby pocket!",
+          "hpDelta": 6,
+          "staminaDelta": 15,
+          "coinsDelta": 1200
+        },
+        {
+          "id": "middle",
+          "label": "Sulfur Chimney",
+          "outcome": "loop",
+          "title": "Choking Detour",
+          "text": "Blistering steam forces Bram to backtrack coughing, wasting precious air before rejoining the rail.",
+          "hpDelta": -15,
+          "staminaDelta": -22,
+          "coinsDelta": 300
+        },
+        {
+          "id": "lower",
+          "label": "Glowing Slag Conduit",
+          "outcome": "collapse",
+          "title": "Magma Blister!",
+          "text": "The thin crust buckles! Bram vaults back with singed boots—though he kicks loose an obsidian nugget.",
+          "hpDelta": -22,
+          "staminaDelta": -20,
+          "coinsDelta": 750
+        }
+      ]
+    }
+  ],
+  "finale": {
+    "title": "The Two Doors at 1,000m",
+    "lumiPlea": "Bram, stop! Look at your hands—you're trembling, your air tank is almost dry! You already have enough gold to lift Emberfall out of the soot forever. Please... take the Ascent Door with me. Leave the Crown to the dark.",
+    "exitTitle": "The Quiet Ascent",
+    "exitBody": "Bram looks at the blinding gold seam beneath the Vault Door, then at Lumi's soft quivering halo. Slowly, he lowers his shovel and pulls the Ascent lever. A cool updraft lifts them toward starlight—alive, richer than any miner Emberfall has ever known, and no longer alone.",
+    "jackpotTitle": "The Hollow Crown",
+    "jackpotBody": "The Vault Door parts onto a cathedral of impossible gold—crowns, chalices, rivers of uncut stars glittering in violet hush. Bram laughs once, steps onto the mountain of coins, and feels his knees give way. His breath fades to mist; his eyelids grow heavy. Nothing tears or screams—only quiet gold, slow darkness, and Lumi's warm little light hovering faithfully beside him as the chamber sleeps."
+  }
+}
