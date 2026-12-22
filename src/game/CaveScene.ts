@@ -149,16 +149,25 @@ export class CaveScene extends Phaser.Scene {
     // Subtle atmospheric vignette overlay (adds quiet Limbo-like mood without hiding colorful art)
     this.darknessOverlay = this.add.graphics().setScrollFactor(0).setDepth(32);
 
-    // Camera follow with cinematic deadzone & lookahead
-    this.cameras.main.setBounds(0, 0, this.blueprint.worldWidth, 620);
-    this.cameras.main.startFollow(this.player, true, 0.1, 0.1, -90, 28);
+    // Camera follow with cinematic deadzone, responsive full-viewport zoom & lookahead
+    this.updateCameraFraming();
+    this.cameras.main.startFollow(this.player, true, 0.1, 0.1, -70, 12);
 
     this.setupInputs();
     this.bindBusEvents();
 
     this.scale.on('resize', () => {
       this.backdrop.resize();
+      this.updateCameraFraming();
     });
+  }
+
+  private updateCameraFraming(): void {
+    const cam = this.cameras.main;
+    const h = this.scale.height || 720;
+    const zoom = Phaser.Math.Clamp(h / 560, 0.85, 1.9);
+    cam.setZoom(zoom);
+    cam.setBounds(0, 0, this.blueprint.worldWidth, 600);
   }
 
   private buildTerrainAndDecor(): void {
@@ -178,13 +187,20 @@ export class CaveScene extends Phaser.Scene {
       const x0 = layer.worldStartX;
       const w = layer.worldEndX - layer.worldStartX;
 
-      // Floor body + highlight lip
+      // Floor body + highlight lip (extends deep below groundY so no empty seam ever shows)
       this.tunnelArt.fillStyle(rockDark, 1);
-      this.tunnelArt.fillRect(x0, gY, w, 240);
+      this.tunnelArt.fillRect(x0, gY, w, 420);
       this.tunnelArt.fillStyle(rockBase, 1);
-      this.tunnelArt.fillRect(x0, gY, w, 34);
-      this.tunnelArt.fillStyle(rockHi, 0.72);
-      this.tunnelArt.fillRect(x0, gY, w, 6);
+      this.tunnelArt.fillRect(x0, gY, w, 40);
+      this.tunnelArt.fillStyle(rockHi, 0.8);
+      this.tunnelArt.fillRect(x0, gY, w, 7);
+
+      // Subtle volumetric light shafts descending from cavern fissures
+      this.tunnelArt.fillStyle(accent, 0.06);
+      for (let x = x0 + 260; x < layer.worldEndX - 180; x += 540) {
+        this.tunnelArt.fillTriangle(x, cY, x + 55, cY, x - 40, gY);
+        this.tunnelArt.fillTriangle(x + 55, cY, x + 120, gY, x - 40, gY);
+      }
 
       // Ceiling rock mass + jagged stalactites
       this.tunnelArt.fillStyle(rockDark, 1);
@@ -754,22 +770,24 @@ export class CaveScene extends Phaser.Scene {
 
   private performDigStrike(): void {
     const state = useGameStore.getState();
-    const reach = state.hasDrill ? 92 : 76;
-    let target: DigBlockObj | null = null;
-    let bestDist = Infinity;
+    const reach = state.hasDrill ? 108 : 88;
+    const candidates: Array<{ blk: DigBlockObj; dist: number }> = [];
 
     for (const blk of this.digBlocks) {
       if (!blk.sprite.active) continue;
       const dx = blk.sprite.x - this.player.x;
       const dy = blk.sprite.y - this.player.y;
       const dist = Math.hypot(dx, dy);
-      if (dist < reach && dx * this.facing > -18 && dist < bestDist) {
-        bestDist = dist;
-        target = blk;
+      if (dist < reach && dx * this.facing > -20) {
+        candidates.push({ blk, dist });
       }
     }
 
-    this.digCooldown = state.hasDrill ? 0.13 : 0.26;
+    candidates.sort((a, b) => a.dist - b.dist);
+    const hitList = candidates.slice(0, state.hasDrill ? 3 : 2).map((c) => c.blk);
+    const target = hitList[0] ?? null;
+
+    this.digCooldown = state.hasDrill ? 0.13 : 0.24;
 
     // Tactile shovel/drill swing squash
     this.tweens.add({
@@ -792,7 +810,6 @@ export class CaveScene extends Phaser.Scene {
 
     // Each dig strike earns at least 1 coin, boosted by shovel/drill upgrades and streak combo!
     const earned = Math.max(1, state.coinPerDig * mult);
-    target.hp -= state.digPower;
 
     soundEngine.playDig(state.hasDrill, nextStreak);
     soundEngine.playCoin(nextStreak);
@@ -803,27 +820,30 @@ export class CaveScene extends Phaser.Scene {
 
     // Floating +coin popup & stone chips
     this.spawnFloatingText(target.sprite.x, target.sprite.y - 16, `+${earned} 🪙`, mult > 1 ? '#fde047' : '#fbbf24');
-    this.spawnBurstParticles(target.sprite.x, target.sprite.y, target.hasGem ? 0x63f5ff : 0xd6b48c, 7);
+    this.spawnBurstParticles(target.sprite.x, target.sprite.y, target.hasGem ? 0x63f5ff : 0xd6b48c, 8);
 
     let extraGemCoins = 0;
     let blocksDugInc = 0;
     let gemsInc = 0;
 
-    if (target.hp <= 0) {
-      blocksDugInc = 1;
-      soundEngine.playBreakRock();
-      if (target.hasGem) {
-        gemsInc = 1;
-        extraGemCoins = 120 + Math.floor(state.depth * 0.45);
-        soundEngine.playGem();
-        this.spawnFloatingText(target.sprite.x, target.sprite.y - 38, `GEM VEIN +${extraGemCoins}!`, '#67e8f9');
-        this.lumi.triggerCelebrate(1400);
+    for (const blk of hitList) {
+      blk.hp -= state.digPower;
+      if (blk.hp <= 0) {
+        blocksDugInc += 1;
+        soundEngine.playBreakRock();
+        if (blk.hasGem) {
+          gemsInc += 1;
+          extraGemCoins += 120 + Math.floor(state.depth * 0.45);
+          soundEngine.playGem();
+          this.spawnFloatingText(blk.sprite.x, blk.sprite.y - 38, `GEM VEIN +${120 + Math.floor(state.depth * 0.45)}!`, '#67e8f9');
+          this.lumi.triggerCelebrate(1400);
+        }
+        blk.crackText.destroy();
+        blk.sprite.destroy();
+      } else {
+        blk.sprite.setAlpha(0.45 + (blk.hp / blk.maxHp) * 0.55);
+        blk.crackText.setText(blk.hasGem ? '✦' : '╳').setAlpha(0.8);
       }
-      target.crackText.destroy();
-      target.sprite.destroy();
-    } else {
-      target.sprite.setAlpha(0.45 + (target.hp / target.maxHp) * 0.55);
-      target.crackText.setText(target.hasGem ? '✦' : '╳').setAlpha(0.8);
     }
 
     state.patchState({
