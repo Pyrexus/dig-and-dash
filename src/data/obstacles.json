@@ -1,0 +1,412 @@
+[
+  {
+    "id": "swamp",
+    "index": 1,
+    "layerId": "soil",
+    "name": "The Sinking Bog",
+    "depth": 75,
+    "worldX": 1380,
+    "summary": "Black peat swallows Bram to his waist as roots curl around his boots. Lumi darts back with two clever ways out.",
+    "hpDrainPerSec": 3.4,
+    "oxygenDrainPerSec": 0,
+    "isTrustScene": true,
+    "defaultLine": "Don't thrash, Bram! The bog pulls harder when you fight it. Let me help—take one of these and I'll anchor the line!",
+    "options": [
+      {
+        "itemId": "grappling_plank",
+        "name": "Timber Plank & Hook",
+        "price": 350,
+        "badge": "Balanced",
+        "tradeoff": "Fast pull-out with minimal mud burn.",
+        "defaultPitch": "Wedge a stout plank and hook the root—quick pull, cheap coin.",
+        "animationType": "grapple",
+        "hpCost": 4,
+        "staminaCost": 10,
+        "oxygenCost": 0,
+        "bonusCoins": 250,
+        "durationMs": 2200
+      },
+      {
+        "itemId": "steam_winch",
+        "name": "Pocket Steam Winch",
+        "price": 650,
+        "badge": "Clean & Rich",
+        "tradeoff": "Zero damage and yanks up a buried coin pouch.",
+        "defaultPitch": "Steam winch rips you clean out AND drags up a drowned prospector's purse!",
+        "animationType": "winch",
+        "hpCost": 0,
+        "staminaCost": 0,
+        "oxygenCost": 0,
+        "bonusCoins": 550,
+        "durationMs": 2300
+      }
+    ],
+    "freeFallback": {
+      "name": "Haul Out by Hand",
+      "description": "Claw through freezing roots bit by bit. Free, slow, and bruises your ribs.",
+      "hpCost": 22,
+      "staminaCost": 35,
+      "oxygenCost": 8,
+      "bonusCoins": 0,
+      "durationMs": 2800
+    }
+  },
+  {
+    "id": "bats",
+    "index": 2,
+    "layerId": "soil",
+    "name": "Screeching Bat Swarm",
+    "depth": 185,
+    "worldX": 3250,
+    "summary": "Hundreds of crimson-eyed cave bats erupt from the stalactites, swirling in a blinding funnel.",
+    "hpDrainPerSec": 4.5,
+    "oxygenDrainPerSec": 0,
+    "defaultLine": "Wings everywhere—cover your eyes! My glow is drawing them in. Pick fast before they shred your coat!",
+    "options": [
+      {
+        "itemId": "flamethrower",
+        "name": "Brass Flamethrower",
+        "price": 1000,
+        "badge": "Fierce",
+        "tradeoff": "Blasts the swarm instantly, slightly scorches air.",
+        "defaultPitch": "A sweeping ribbon of fire clears the whole vault—just mind the smoke.",
+        "animationType": "flamethrower",
+        "hpCost": 3,
+        "staminaCost": 8,
+        "oxygenCost": 8,
+        "bonusCoins": 350,
+        "durationMs": 2300
+      },
+      {
+        "itemId": "scatter_shotgun",
+        "name": "Salt-Shot Scattergun",
+        "price": 1200,
+        "badge": "Clean",
+        "tradeoff": "Zero air loss, shatters bat-nest geodes for extra coins.",
+        "defaultPitch": "Rock-salt shells scatter every bat and knock loose shiny ceiling geodes!",
+        "animationType": "shotgun",
+        "hpCost": 0,
+        "staminaCost": 5,
+        "oxygenCost": 0,
+        "bonusCoins": 700,
+        "durationMs": 2300
+      }
+    ],
+    "freeFallback": {
+      "name": "Duck & Swing Shovel",
+      "description": "Hunch under your coat and bat them away blindly. Free, painful, exhausting.",
+      "hpCost": 28,
+      "staminaCost": 38,
+      "oxygenCost": 5,
+      "bonusCoins": 50,
+      "durationMs": 2800
+    }
+  },
+  {
+    "id": "spiders",
+    "index": 3,
+    "layerId": "bedrock",
+    "name": "Silk-Weave Ambush",
+    "depth": 325,
+    "worldX": 5500,
+    "summary": "Lantern-jawed cave spiders rappel on iron-tough silk cables, sealing the slate arch ahead.",
+    "hpDrainPerSec": 5.0,
+    "oxygenDrainPerSec": 0,
+    "defaultLine": "Eight-legged shadows dropping from the rafters! Those webs are thicker than hemp rope—choose how we break through!",
+    "options": [
+      {
+        "itemId": "acid_flasks",
+        "name": "Alchemist Acid Flasks",
+        "price": 1100,
+        "badge": "Tactical",
+        "tradeoff": "Melts silk instantly; stinging fumes cost a little breath.",
+        "defaultPitch": "Dissolve their silk bridge in seconds—hold your breath past the hiss!",
+        "animationType": "acid",
+        "hpCost": 4,
+        "staminaCost": 10,
+        "oxygenCost": 10,
+        "bonusCoins": 400,
+        "durationMs": 2300
+      },
+      {
+        "itemId": "arc_lantern",
+        "name": "Voltaic Arc Lantern",
+        "price": 1450,
+        "badge": "Shockwave",
+        "tradeoff": "Blinding shock scatters the brood and opens their cocoon stash.",
+        "defaultPitch": "One crack of blue lightning sends them fleeing and pops their silk treasure pods!",
+        "animationType": "lightning",
+        "hpCost": 0,
+        "staminaCost": 5,
+        "oxygenCost": 0,
+        "bonusCoins": 850,
+        "durationMs": 2300
+      }
+    ],
+    "freeFallback": {
+      "name": "Hack Through the Webs",
+      "description": "Saw through sticky strands while dodging fangs. Free, but venomous nicks hurt.",
+      "hpCost": 30,
+      "staminaCost": 40,
+      "oxygenCost": 0,
+      "bonusCoins": 75,
+      "durationMs": 2900
+    }
+  },
+  {
+    "id": "flooded",
+    "index": 4,
+    "layerId": "bedrock",
+    "name": "Drowned Siphon Tunnel",
+    "depth": 455,
+    "worldX": 7750,
+    "summary": "Freezing subterranean floodwater fills the gallery to the ceiling; bubbles rise as your lungs burn.",
+    "hpDrainPerSec": 3.0,
+    "oxygenDrainPerSec": 7.2,
+    "isUnderwater": true,
+    "defaultLine": "The whole tunnel is submerged! My light still works underwater, Bram, but your lungs won't last long!",
+    "options": [
+      {
+        "itemId": "reed_rebreather",
+        "name": "Copper Rebreather",
+        "price": 1150,
+        "badge": "Steady",
+        "tradeoff": "Restores oxygen and guides a steady swim through the current.",
+        "defaultPitch": "Bite down on this copper rebreather—fresh air all the way across the siphon.",
+        "animationType": "swim",
+        "hpCost": 0,
+        "staminaCost": 14,
+        "oxygenCost": -35,
+        "bonusCoins": 450,
+        "durationMs": 2400
+      },
+      {
+        "itemId": "torpedo_prop",
+        "name": "Clockwork Sea-Prop",
+        "price": 1600,
+        "badge": "Turbo",
+        "tradeoff": "Rockets through the flooded vault, refills air & scoops sunken coins.",
+        "defaultPitch": "Hang onto the brass propeller—we'll rocket past the current and snag sunken gold!",
+        "animationType": "torpedo",
+        "hpCost": 0,
+        "staminaCost": 0,
+        "oxygenCost": -45,
+        "bonusCoins": 950,
+        "durationMs": 2300
+      }
+    ],
+    "freeFallback": {
+      "name": "Hold Breath & Kick",
+      "description": "Free-dive in icy dark water. Costs huge oxygen and drains your strength.",
+      "hpCost": 18,
+      "staminaCost": 42,
+      "oxygenCost": 38,
+      "bonusCoins": 100,
+      "durationMs": 3000
+    }
+  },
+  {
+    "id": "cavein",
+    "index": 5,
+    "layerId": "magma",
+    "name": "Thundering Cave-In",
+    "depth": 605,
+    "worldX": 10200,
+    "summary": "Basalt pillars crack like thunderbolts and tons of glowing rubble slam down across the passage.",
+    "hpDrainPerSec": 5.5,
+    "oxygenDrainPerSec": 1.2,
+    "defaultLine": "The ceiling is coming down! Dust is choking the tunnel—how are we clearing this wall of stone?!",
+    "options": [
+      {
+        "itemId": "blast_charges",
+        "name": "Shaped Blast Charges",
+        "price": 1400,
+        "badge": "Explosive",
+        "tradeoff": "Clears the blockage in one boom; shockwave kicks up dust.",
+        "defaultPitch": "Plant twin mining charges and duck—clean breach, dusty air!",
+        "animationType": "dynamite",
+        "hpCost": 5,
+        "staminaCost": 8,
+        "oxygenCost": 10,
+        "bonusCoins": 600,
+        "durationMs": 2400
+      },
+      {
+        "itemId": "hydraulic_jacks",
+        "name": "Iron Hydraulic Jacks",
+        "price": 1850,
+        "badge": "Fortified",
+        "tradeoff": "Lifts the arch safely with zero injury and exposes a rich ore seam.",
+        "defaultPitch": "Brace the arch with iron jacks—safe passage and a gleaming vein of gold beneath!",
+        "animationType": "jacks",
+        "hpCost": 0,
+        "staminaCost": 6,
+        "oxygenCost": 0,
+        "bonusCoins": 1150,
+        "durationMs": 2400
+      }
+    ],
+    "freeFallback": {
+      "name": "Crawl Under Falling Stone",
+      "description": "Squeeze through shifting scree with bare hands. Heavy bruises and dust inhalation.",
+      "hpCost": 32,
+      "staminaCost": 45,
+      "oxygenCost": 16,
+      "bonusCoins": 100,
+      "durationMs": 3000
+    }
+  },
+  {
+    "id": "gas",
+    "index": 6,
+    "layerId": "magma",
+    "name": "Sulfur Gas Pocket",
+    "depth": 735,
+    "worldX": 12450,
+    "summary": "Billowing emerald-amber sulfur fumes hiss from volcanic vents, stinging eyes and starving lungs.",
+    "hpDrainPerSec": 4.2,
+    "oxygenDrainPerSec": 6.5,
+    "defaultLine": "Sulfur pocket! Don't strike a spark in this fog or we'll both glow like lanterns—pick a safe crossing!",
+    "options": [
+      {
+        "itemId": "charcoal_mask",
+        "name": "Sealed Charcoal Mask",
+        "price": 1500,
+        "badge": "Protected",
+        "tradeoff": "Filters the poison and restores breath as you stride across.",
+        "defaultPitch": "Strap the charcoal respirator tight—breathe clean while we march right through.",
+        "animationType": "mask",
+        "hpCost": 0,
+        "staminaCost": 12,
+        "oxygenCost": -30,
+        "bonusCoins": 550,
+        "durationMs": 2300
+      },
+      {
+        "itemId": "vent_turbine",
+        "name": "Bellows Vent Turbine",
+        "price": 2000,
+        "badge": "Purge",
+        "tradeoff": "Blows the chamber crystal-clear and uncovers crystalized sulfur gems.",
+        "defaultPitch": "Spin up the gale turbine—purges the whole hall and uncovers rare amber nodules!",
+        "animationType": "wind",
+        "hpCost": 0,
+        "staminaCost": 0,
+        "oxygenCost": -40,
+        "bonusCoins": 1250,
+        "durationMs": 2400
+      }
+    ],
+    "freeFallback": {
+      "name": "Tie Rag & Sprint Blind",
+      "description": "Wrap a wet bandana over your nose and dash. Burns lungs and vision.",
+      "hpCost": 28,
+      "staminaCost": 40,
+      "oxygenCost": 34,
+      "bonusCoins": 120,
+      "durationMs": 2900
+    }
+  },
+  {
+    "id": "magma_river",
+    "index": 7,
+    "layerId": "crystal",
+    "name": "Rising Magma River",
+    "depth": 860,
+    "worldX": 14600,
+    "summary": "Molten gold-red lava surges across the obsidian chasm, throwing blistering heat ripples into the violet air.",
+    "hpDrainPerSec": 6.2,
+    "oxygenDrainPerSec": 2.5,
+    "defaultLine": "The magma tide is climbing fast! My glow is shivering from the heat—get us across before the ledge melts!",
+    "options": [
+      {
+        "itemId": "cryo_foam",
+        "name": "Cryo-Bridge Foam",
+        "price": 1900,
+        "badge": "Cool & Swift",
+        "tradeoff": "Freezes a sizzling obsidian crust to sprint across.",
+        "defaultPitch": "Spray cryo-foam onto the lava—it'll flash-freeze a stepping bridge for ten seconds!",
+        "animationType": "icebridge",
+        "hpCost": 4,
+        "staminaCost": 14,
+        "oxygenCost": 6,
+        "bonusCoins": 800,
+        "durationMs": 2400
+      },
+      {
+        "itemId": "zipline_harnesses",
+        "name": "Aether Grapple Zipline",
+        "price": 2500,
+        "badge": "High-Wire",
+        "tradeoff": "Soars high above the heat and snatches hanging crystal clusters.",
+        "defaultPitch": "Fire the high cable—we glide above the magma and rake in crystal shards on the way!",
+        "animationType": "zipline",
+        "hpCost": 0,
+        "staminaCost": 0,
+        "oxygenCost": 0,
+        "bonusCoins": 1600,
+        "durationMs": 2400
+      }
+    ],
+    "freeFallback": {
+      "name": "Leap Shifting Basalt Slabs",
+      "description": "Hop across blistering floating rock. Free, terrifying, and scorches boots.",
+      "hpCost": 35,
+      "staminaCost": 46,
+      "oxygenCost": 18,
+      "bonusCoins": 150,
+      "durationMs": 3000
+    }
+  },
+  {
+    "id": "guardian",
+    "index": 8,
+    "layerId": "crystal",
+    "name": "Awakened Stone Guardian",
+    "depth": 950,
+    "worldX": 16300,
+    "summary": "A towering colossus of amethyst and ancient granite uncurls before the Hollow Crown's threshold, eyes blazing cyan.",
+    "hpDrainPerSec": 6.8,
+    "oxygenDrainPerSec": 2.0,
+    "defaultLine": "By the stars... the old sentinel is awake! It guards the two final doors—we need every ounce of wit right now!",
+    "options": [
+      {
+        "itemId": "resonance_chime",
+        "name": "Resonance Tuning Lance",
+        "price": 2400,
+        "badge": "Harmonic",
+        "tradeoff": "Sings its crystal core back to slumber with minimal strain.",
+        "defaultPitch": "Strike the harmonic frequency—lulls the colossus back to stone sleep without a scratch!",
+        "animationType": "resonance",
+        "hpCost": 3,
+        "staminaCost": 12,
+        "oxygenCost": 5,
+        "bonusCoins": 1400,
+        "durationMs": 2600
+      },
+      {
+        "itemId": "prism_cannon",
+        "name": "Core Prism Breaker",
+        "price": 3200,
+        "badge": "Legendary",
+        "tradeoff": "Shatters its armor plate in a blinding aurora, raining core gems.",
+        "defaultPitch": "Channel my light through the Prism Breaker—shatters its seal and showers us in core treasure!",
+        "animationType": "prism",
+        "hpCost": 0,
+        "staminaCost": 0,
+        "oxygenCost": 0,
+        "bonusCoins": 2800,
+        "durationMs": 2700
+      }
+    ],
+    "freeFallback": {
+      "name": "Feint & Slip Between Legs",
+      "description": "Bait a crushing fist slam and roll beneath. Free, brutal, and barely survivable.",
+      "hpCost": 38,
+      "staminaCost": 45,
+      "oxygenCost": 15,
+      "bonusCoins": 250,
+      "durationMs": 3100
+    }
+  }
+]
