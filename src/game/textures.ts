@@ -114,10 +114,10 @@ export function generateProceduralTextures(scene: Phaser.Scene): void {
   gem.fillStyle(0x63f5ff, 1);
   gem.fillPoints(
     [
-      new Phaser.Geom.Point(12, 1),
-      new Phaser.Geom.Point(23, 10),
-      new Phaser.Geom.Point(12, 25),
-      new Phaser.Geom.Point(1, 10),
+      new Phaser.Math.Vector2(12, 1),
+      new Phaser.Math.Vector2(23, 10),
+      new Phaser.Math.Vector2(12, 25),
+      new Phaser.Math.Vector2(1, 10),
     ],
     true,
   );
@@ -194,10 +194,10 @@ export function generateProceduralTextures(scene: Phaser.Scene): void {
   cart.fillStyle(0x2c303a, 1);
   cart.fillPoints(
     [
-      new Phaser.Geom.Point(4, 10),
-      new Phaser.Geom.Point(60, 10),
-      new Phaser.Geom.Point(52, 34),
-      new Phaser.Geom.Point(12, 34),
+      new Phaser.Math.Vector2(4, 10),
+      new Phaser.Math.Vector2(60, 10),
+      new Phaser.Math.Vector2(52, 34),
+      new Phaser.Math.Vector2(12, 34),
     ],
     true,
   );
